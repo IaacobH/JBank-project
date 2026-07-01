@@ -3,6 +3,8 @@ package database;
 import model.Customer;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SQLCustommerRepository {
 
@@ -10,7 +12,7 @@ public class SQLCustommerRepository {
 
         try (Connection connection = DatabaseConnection.getConnection()) {
 
-            String sql = "INSERT INTO customer (name, last_name, dni, password) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO customers (name, lastname, dni, password) VALUES (?, ?, ?, ?)";
 
             try(PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
@@ -33,5 +35,31 @@ public class SQLCustommerRepository {
             throw new RuntimeException(e);
         }
 
+    }
+
+    public static List<Customer> findAll(){
+        List<Customer> customers = new ArrayList<>();
+
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            String sql = "SELECT * FROM customers";
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ResultSet resultset = ps.executeQuery();
+                while (resultset.next()) {
+                    int id = resultset.getInt("id");
+                    String name = resultset.getString("name");
+                    String lastname = resultset.getString("lastname");
+                    String dni = resultset.getString("dni");
+                    String password = resultset.getString("password");
+
+                    Customer c = new Customer(name, lastname, dni, password);
+                    c.setId(id);
+
+                    customers.add(c);
+                }
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+        return customers;
     }
 }

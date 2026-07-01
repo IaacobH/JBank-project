@@ -4,6 +4,7 @@ import model.Account;
 import model.Customer;
 import service.Bank;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class App {
@@ -26,6 +27,13 @@ public class App {
         System.out.println("5. cambiar de cuenta");
         System.out.println("6. mostrar cuentas");
         System.out.println("7. cerrar sesion");
+    }
+
+    public static void showCustomers(List<Customer> customers){
+        System.out.println("Customers list: ");
+        for (Customer c : customers){
+            System.out.println(c);
+        }
     }
 
     //metodo registrarse
@@ -152,10 +160,9 @@ public class App {
         return currentCustomer;
     }
 
-    public static void run(){
+    public static void run(Bank bank){
         Scanner input = new Scanner(System.in);
         Customer currentCustomer=null;
-        Bank bank = new Bank();
         boolean running=true;
 
 
@@ -163,7 +170,7 @@ public class App {
 
             if (currentCustomer == null) {
                 showMainMenu();
-                int option = InputUtils.getInt(input,"select 1-4");
+                int option = InputUtils.getInt(input,"select 1-4: ");
                 switch (option) {
                     case 1:
                         createCustomer(input, bank);

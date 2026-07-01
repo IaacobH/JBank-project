@@ -3,19 +3,31 @@ package service;
 import model.Account;
 import model.Customer;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Bank {
+    public enum Result{
+        OK,
+        DNI_REGISTRADO,
+        ERROR
+    }
 
     private ArrayList<Customer>customers=new ArrayList<>();
     private int nextAccountNumber = 1;
+
+
+    public void addCustomers(List<Customer> customers){
+        this.customers.addAll(customers);
+    }
 
     public String generateAccountNumber() {
         return String.format("%06d", nextAccountNumber++);
     }
 
     public void showCustomers() {
-        System.out.println("customers");
+        System.out.println("customers: ");
         for (Customer c : customers) {
             System.out.println(c);
         }
@@ -30,19 +42,23 @@ public class Bank {
         return false;
     }
 
-    public void registerCustomer(String name, String lastName, String dni, String password){
+    public Result registerCustomer(String name, String lastName, String dni, String password) {
         if (dniExists(dni)) {
             System.out.println("el dni ya esta registrado");
-            return;
+            return Result.DNI_REGISTRADO;
         }
 
         Customer customer = new Customer(name, lastName, dni, password);
 
-        Account account = new Account(generateAccountNumber());
+        int id = database.SQLCustommerRepository.addCustommer(customer);
 
-        customer.addAccount(account);
+//        if (id==-1){}
+        customer.setId(id);
+//        Account account = new Account(generateAccountNumber());
+//        customer.addAccount(account);
 
         customers.add(customer);
+        return Result.OK;
     }
 
     public Customer login(String dni, String password) {

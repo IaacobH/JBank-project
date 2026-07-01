@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class Customer {
 
+    private int id;
     private String name;
     private String lastName;
     private String dni;
@@ -19,6 +20,10 @@ public class Customer {
         this.accounts = new ArrayList<>();
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
     public String getName() {
         return name;
     }
@@ -29,6 +34,10 @@ public class Customer {
 
     public String getPassWord() {
         return passWord;
+    }
+
+    public String getLastName() {
+        return lastName;
     }
 
     public ArrayList<Account> getAccounts() {
